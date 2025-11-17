@@ -1,0 +1,267 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Student Tables
+model test_students {
+  student_id           String                 @id @db.VarChar(255)
+  prefix_th            String?                @db.VarChar(255)
+  student_name_th      String?                @db.VarChar(255)
+  student_lastname_th  String?                @db.VarChar(255)
+  student_name_eng     String?                @db.VarChar(255)
+  student_lastname_eng String?                @db.VarChar(255)
+  student_email        String?                @db.VarChar(255)
+  phone                String?                @db.VarChar(255)
+  nickname             String?                @db.VarChar(255)
+  pic                  String?                @db.VarChar(255)
+  test_project         test_project[]
+  asses_student        asses_student[]
+}
+
+model test_students_reg {
+  id       Int     @id @default(autoincrement())
+  username String  @unique @db.VarChar(255)
+  password String  @db.VarChar(255)
+  role     String? @db.VarChar(255)
+}
+
+model students {
+  student_id  String  @id @db.VarChar(255)
+  name_th     String? @db.VarChar(255)
+  lastname_th String? @db.VarChar(255)
+}
+
+model students_reg {
+  username String  @id @db.VarChar(255)
+  password String  @db.VarChar(255)
+  role     String? @db.VarChar(255)
+}
+
+model students_reg_fortest {
+  username String @id @db.VarChar(255)
+  password String @db.VarChar(255)
+}
+
+// Teacher Tables
+model teachers {
+  id           Int                @id @default(autoincrement())
+  name         String?            @db.VarChar(255)
+  username     String?            @unique @db.VarChar(255)
+  notification notification[]
+}
+
+model teachers_reg {
+  id       Int     @id @default(autoincrement())
+  username String  @unique @db.VarChar(255)
+  password String  @db.VarChar(255)
+  role     String? @db.VarChar(255)
+}
+
+// Project Tables
+model test_project {
+  id_project       Int            @default(0)
+  project_name_th  String?        @db.VarChar(255)
+  project_name_eng String?        @db.VarChar(255)
+  members          String         @db.VarChar(255)
+  status           Int?           @default(0)
+  state            Int?           @default(0)
+  test_students    test_students  @relation(fields: [members], references: [student_id])
+
+  @@id([id_project, members])
+  @@index([members])
+}
+
+model test_data_project {
+  id                  Int      @id @default(autoincrement())
+  project_id          Int?     @default(0)
+  project_name_th     String?  @db.VarChar(255)
+  project_name_eng    String?  @db.VarChar(255)
+  project_description String?  @db.Text
+  state               Int?     @default(0)
+  logbook             Int?     @default(0)
+  asses_status        Int?     @default(0)
+  test_status         Int?     @default(0)
+  final_status        Int?     @default(0)
+  final_assess        Int?     @default(0)
+  final_asses         Int?     @default(0)
+  final_count         Int?     @default(0)
+  id_u                Int?
+}
+
+model committee_project {
+  committee_name   String  @db.VarChar(255)
+  role             String  @db.VarChar(255)
+  id_teacher       Int
+  project_name_eng String? @db.VarChar(255)
+  project_id       Int?    @default(0)
+  status           Int?    @default(0)
+  status_state3    Int?    @default(0)
+  status_state5    Int?    @default(0)
+
+  @@id([id_teacher, committee_name, role])
+  @@index([project_name_eng])
+  @@index([project_id])
+}
+
+model student_project {
+  project_name_th  String  @db.VarChar(255)
+  student_name     String  @db.VarChar(255)
+  project_name_eng String? @db.VarChar(255)
+
+  @@id([project_name_th, student_name])
+}
+
+// Notification Tables
+model notification {
+  id_noti           Int       @id @default(autoincrement())
+  description       String?   @db.Text
+  state_name        String?   @db.VarChar(255)
+  id_teacher        Int
+  project_name_eng  String?   @db.VarChar(255)
+  id_project        Int?
+  username_teacher  String?   @db.VarChar(255)
+  notification_date DateTime? @default(now()) @db.Timestamp(0)
+  teachers          teachers  @relation(fields: [id_teacher], references: [id])
+
+  @@index([id_teacher])
+  @@index([project_name_eng])
+}
+
+model notification_student {
+  id_noti          Int       @id @default(autoincrement())
+  description      String?   @db.Text
+  state_name       String?   @db.VarChar(255)
+  id_teacher       Int?
+  project_name_eng String?   @db.VarChar(255)
+  notification_date DateTime? @default(now()) @db.Timestamp(0)
+}
+
+model course_notification {
+  id_noti           Int       @id @default(autoincrement())
+  description       String?   @db.Text
+  state_name        String?   @db.VarChar(255)
+  id_project        Int?
+  notification_date DateTime? @default(now()) @db.Timestamp(0)
+}
+
+model log_notifications {
+  id          Int     @id @default(autoincrement())
+  id_teacher  Int
+  description String? @db.Text
+
+  @@index([id_teacher])
+}
+
+// Waiting/Pending Tables
+model waiting {
+  id               Int     @id @default(autoincrement())
+  project_name_th  String? @db.VarChar(255)
+  committee_name   String? @db.VarChar(255)
+  pos              String? @db.VarChar(255)
+  username_teacher String? @db.VarChar(255)
+}
+
+// Logbook Table
+model logbook {
+  id         Int       @id @default(autoincrement())
+  id_project Int
+  date       DateTime? @db.Date
+  summary    String?   @db.Text
+  problem    String?   @db.Text
+  solution   String?   @db.Text
+  next_date  DateTime? @db.Date
+  number     Int?
+
+  @@index([id_project])
+}
+
+// Assessment Tables
+model asses {
+  id         Int     @id @default(autoincrement())
+  id_project Int
+  asses1     Float?  @db.Float
+  asses2     Float?  @db.Float
+  asses3     Float?  @db.Float
+  asses4     Float?  @db.Float
+  asses5     Float?  @db.Float
+  feedback   String? @db.Text
+
+  @@index([id_project])
+}
+
+model asses_student {
+  id           Int            @id @default(autoincrement())
+  id_student   String         @db.VarChar(255)
+  id_project   Int
+  student1     Float?         @db.Float
+  student2     Float?         @db.Float
+  student3     Float?         @db.Float
+  student4     Float?         @db.Float
+  student_name String?        @db.VarChar(255)
+  test_students test_students @relation(fields: [id_student], references: [student_id])
+
+  @@index([id_student])
+  @@index([id_project])
+}
+
+model test_assess {
+  id            Int     @id @default(autoincrement())
+  id_project    Int
+  test_feedback String? @db.Text
+
+  @@index([id_project])
+}
+
+model final_assess {
+  id             Int     @id @default(autoincrement())
+  id_project     Int
+  final1         Float?  @db.Float
+  final2         Float?  @db.Float
+  final3         Float?  @db.Float
+  final4         Float?  @db.Float
+  final_details  String? @db.Text
+  times          Int?    @default(1)
+
+  @@index([id_project])
+}
+
+// Exam Results Tables
+model mid_exam_results {
+  id           Int     @id @default(autoincrement())
+  exam_value   Float?  @db.Float
+  exam_details String? @db.Text
+  id_project   Int
+  id_teacher   Int
+  exam_status  Int?    @default(0)
+
+  @@index([id_project])
+  @@index([id_teacher])
+}
+
+model final_exam_results {
+  id           Int     @id @default(autoincrement())
+  exam_value   Float?  @db.Float
+  exam_details String? @db.Text
+  id_project   Int
+  id_teacher   Int
+  exam_status  Int?    @default(0)
+
+  @@index([id_project])
+  @@index([id_teacher])
+}
+
+// File Storage Table
+model test_project_file {
+  id_project  Int     @id
+  state3_file String? @db.VarChar(500)
+  state9_file String? @db.VarChar(500)
+  final_file  String? @db.VarChar(500)
+}

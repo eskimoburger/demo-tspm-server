@@ -1,0 +1,1 @@
+{"version":3,"file":"CourseNotification.d.ts","sourceRoot":"","sources":["../../src/entities/CourseNotification.ts"],"names":[],"mappings":"AAEA,qBACa,kBAAkB;IAE7B,OAAO,EAAE,MAAM,CAAC;IAGhB,WAAW,EAAE,MAAM,GAAG,IAAI,CAAC;IAG3B,UAAU,EAAE,MAAM,GAAG,IAAI,CAAC;IAG1B,UAAU,EAAE,MAAM,GAAG,IAAI,CAAC;IAG1B,iBAAiB,EAAE,IAAI,GAAG,IAAI,CAAC;CAChC"}

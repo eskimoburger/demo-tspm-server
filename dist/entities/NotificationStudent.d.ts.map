@@ -1,0 +1,1 @@
+{"version":3,"file":"NotificationStudent.d.ts","sourceRoot":"","sources":["../../src/entities/NotificationStudent.ts"],"names":[],"mappings":"AAEA,qBACa,mBAAmB;IAE9B,OAAO,EAAE,MAAM,CAAC;IAGhB,WAAW,EAAE,MAAM,GAAG,IAAI,CAAC;IAG3B,UAAU,EAAE,MAAM,GAAG,IAAI,CAAC;IAG1B,UAAU,EAAE,MAAM,GAAG,IAAI,CAAC;IAG1B,gBAAgB,EAAE,MAAM,GAAG,IAAI,CAAC;IAGhC,iBAAiB,EAAE,IAAI,GAAG,IAAI,CAAC;CAChC"}
